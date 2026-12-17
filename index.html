@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مذاكرتي بلس | منصة المذاكرة الذكية — مدرسة مصعب بن الزبير</title>
+<meta name="description" content="منصة مذاكرة ذكية لطلاب مدرسة مصعب بن الزبير للتعليم الأساسي — الصفوف 5 إلى 12. تحت إشراف أ. نصر الشبيبي">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #14213d;
+  --navy2: #1b2a4a;
+  --gold: #f4a623;
+  --teal: #0f8b8d;
+  --bg: #f4f6fb;
+  --card: #ffffff;
+  --line: #e2e8f0;
+  --text: #1e293b;
+  --muted: #64748b;
+  --shadow: 0 10px 30px rgba(20,33,61,.08);
+  --radius: 18px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Cairo', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+a { color: inherit; text-decoration: none; }
+header {
+  background: linear-gradient(135deg, var(--navy), #22386a 60%, var(--teal));
+  color: #fff;
+  padding: 18px 16px 0;
+  position: relative;
+  overflow: hidden;
+}
+header::after {
+  content: "";
+  position: absolute;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  background: rgba(244,166,35,.15);
+  top: -180px; left: -100px;
+}
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+  padding-bottom: 22px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.brand-mark {
+  width: 64px; height: 64px;
+  border-radius: 16px;
+  background: var(--navy);
+  border: 3px solid var(--gold);
+  object-fit: cover;
+  box-shadow: 0 4px 14px rgba(0,0,0,.25);
+}
+.brand h1 {
+  font-size: 1.55rem;
+  font-weight: 900;
+  line-height: 1.25;
+}
+.brand h1 span { color: var(--gold); }
+.brand p {
+  font-size: .9rem;
+  opacity: .9;
+  margin-top: 2px;
+}
+.header-meta {
+  margin-inline-start: auto;
+  text-align: left;
+  font-size: .92rem;
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.25);
+  padding: 10px 16px;
+  border-radius: 14px;
+}
+.header-meta b { color: var(--gold); display: block; font-size: 1rem; }
+.hero-banner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px 28px;
+  position: relative;
+  z-index: 1;
+}
+.hero-card {
+  background: rgba(255,255,255,.1);
+  border: 1px solid rgba(255,255,255,.22);
+  border-radius: 22px;
+  padding: 18px;
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 20px;
+  align-items: center;
+  backdrop-filter: blur(6px);
+}
+.hero-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 2px solid var(--gold);
+  box-shadow: 0 10px 28px rgba(0,0,0,.25);
+}
+.hero-text h2 {
+  font-size: 1.45rem;
+  font-weight: 900;
+  margin-bottom: 8px;
+}
+.hero-text p { opacity: .92; font-size: .98rem; margin-bottom: 6px; }
+.hero-text .tag {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--navy);
+  font-weight: 800;
+  font-size: .85rem;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-top: 8px;
+}
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 28px 16px 50px;
+}
+.section-title {
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: var(--navy);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-title::before {
+  content: "";
+  width: 6px; height: 26px;
+  background: var(--gold);
+  border-radius: 4px;
+}
+.grades {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 12px;
+  margin-bottom: 32px;
+}
+.grade-btn {
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  padding: 18px 10px;
+  text-align: center;
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: var(--navy);
+  cursor: pointer;
+  transition: .18s;
+  box-shadow: var(--shadow);
+}
+.grade-btn:hover, .grade-btn.active {
+  border-color: var(--gold);
+  background: var(--navy);
+  color: #fff;
+  transform: translateY(-2px);
+}
+.grade-btn small {
+  display: block;
+  font-size: .78rem;
+  font-weight: 600;
+  opacity: .85;
+  margin-top: 4px;
+}
+.subjects-panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow);
+  min-height: 280px;
+}
+.subjects-panel .empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 40px 20px;
+  font-size: 1.05rem;
+}
+.subjects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+.subj-card {
+  background: #f8fafc;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: .15s;
+}
+.subj-card:hover {
+  border-color: var(--teal);
+  box-shadow: 0 8px 20px rgba(15,139,141,.12);
+}
+.subj-card h3 {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--navy);
+}
+.subj-meta {
+  font-size: .85rem;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.subj-meta span {
+  background: #eef2ff;
+  color: #3730a3;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+.subj-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: none;
+  border-radius: 11px;
+  padding: 9px 16px;
+  font-weight: 800;
+  font-size: .9rem;
+  cursor: pointer;
+  transition: .15s;
+  font-family: inherit;
+}
+.btn-primary {
+  background: var(--navy);
+  color: #fff;
+}
+.btn-primary:hover { background: #1b2a4a; }
+.btn-gold {
+  background: var(--gold);
+  color: var(--navy);
+}
+.btn-gold:hover { filter: brightness(1.05); }
+.btn-outline {
+  background: #fff;
+  border: 2px solid var(--line);
+  color: var(--navy);
+}
+.btn-outline:hover { border-color: var(--gold); }
+.sem-badge {
+  display: inline-block;
+  background: var(--teal);
+  color: #fff;
+  font-size: .75rem;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+footer {
+  background: var(--navy);
+  color: #e2e8f0;
+  text-align: center;
+  padding: 32px 18px;
+  margin-top: 20px;
+}
+footer b { color: #fff; font-size: 1.1rem; }
+footer .gold { color: var(--gold); }
+footer a.gold { text-decoration: underline; }
+footer small { display: block; margin-top: 10px; opacity: .8; font-size: .9rem; }
+footer .school-line { margin: 8px 0; font-size: 1rem; }
+@media (max-width: 720px) {
+  .hero-card { grid-template-columns: 1fr; }
+  .hero-card img { height: 180px; order: -1; }
+  .header-meta { margin-inline-start: 0; width: 100%; text-align: center; }
+  .grades { grid-template-columns: repeat(4, 1fr); }
+  .grade-btn { font-size: 1rem; padding: 14px 6px; }
+}
+@media (max-width: 420px) {
+  .grades { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <img class="brand-mark" src="assets/school_hero.jpg" alt="مدرسة مصعب بن الزبير">
+      <div>
+        <h1>مذاكرتي <span>بلس</span></h1>
+        <p>من معلّم بلس — منصة المذاكرة الذكية</p>
+      </div>
+    </div>
+    <div class="header-meta">
+      <b>مدرسة مصعب بن الزبير</b>
+      للتعليم الأساسي
+    </div>
+  </div>
+  <div class="hero-banner">
+    <div class="hero-card">
+      <div class="hero-text">
+        <h2>مرحباً بطلاب مدرسة مصعب بن الزبير 🌟</h2>
+        <p>اختر صفك ثم المادة لتدخل منصة المذاكرة الكاملة: ملخصات، أسئلة، اختبارات، بطاقات، وألعاب مراجعة.</p>
+        <p>تحت إشراف <strong>أ. نصر الشبيبي</strong></p>
+        <span class="tag">الصفوف 5 – 12 • 148 منصة جاهزة</span>
+      </div>
+      <img src="assets/school_hero.jpg" alt="مدرسة مصعب بن الزبير للتعليم الأساسي">
+    </div>
+  </div>
+</header>
+
+<main>
+  <h2 class="section-title">اختر الصف</h2>
+  <div class="grades" id="grades"></div>
+
+  <h2 class="section-title">مواد الصف <span id="selected-grade-label">—</span></h2>
+  <div class="subjects-panel">
+    <div class="empty" id="empty-msg">اختر صفك من الأعلى لعرض المواد المتاحة</div>
+    <div class="subjects-grid" id="subjects" style="display:none"></div>
+  </div>
+</main>
+
+<footer>
+  <div><b>مذاكرتي بلس | من معلّم بلس</b></div>
+  <div class="school-line">تحت إشراف أ. نصر الشبيبي</div>
+  <div class="school-line">مدرسة: مصعب بن الزبير للتعليم الأساسي</div>
+  <div>للتواصل زور الصفحة على إنستغرام: <a class="gold" href="https://www.instagram.com/teacherplus.om" target="_blank" rel="noopener" dir="ltr">@teacherplus.om</a></div>
+  <small>منصة تعليمية مستقلة تستند إلى مصادر وزارة التعليم في سلطنة عُمان (ليست منصة رسمية تابعة للوزارة)</small>
+</footer>
+
+<script>
+const DATA = {"5": [{"subject": "التربية الإسلامية", "semester": 1, "file": "Grade_05/studyplus_islamic_g5_t1.html", "units": "5", "lessons": "28", "questions": "168", "status": "جاهزة"}, {"subject": "التربية الإسلامية", "semester": 2, "file": "Grade_05/studyplus_islamic_g5_t2.html", "units": "5", "lessons": "28", "questions": "168", "status": "جاهزة"}, {"subject": "لغتي الجميلة", "semester": 1, "file": "Grade_05/studyplus_arabic_g5_t1.html", "units": "6", "lessons": "27", "questions": "162", "status": "جاهزة"}, {"subject": "لغتي الجميلة", "semester": 2, "file": "Grade_05/studyplus_arabic_g5_t2.html", "units": "6", "lessons": "27", "questions": "162", "status": "جاهزة"}, {"subject": "الرياضيات", "semester": 1, "file": "Grade_05/studyplus_math_g5_t1.html", "units": "4", "lessons": "33", "questions": "198", "status": "جاهزة"}, {"subject": "الرياضيات", "semester": 2, "file": "Grade_05/studyplus_math_g5_t2.html", "units": "5", "lessons": "28", "questions": "168", "status": "جاهزة"}, {"subject": "العلوم", "semester": 1, "file": "Grade_05/studyplus_science_g5_t1.html", "units": "3", "lessons": "24", "questions": "144", "status": "جاهزة"}, {"subject": "العلوم", "semester": 2, "file": "Grade_05/studyplus_science_g5_t2.html", "units": "3", "lessons": "22", "questions": "132", "status": "جاهزة"}, {"subject": "الدراسات الاجتماعية", "semester": 1, "file": "Grade_05/studyplus_social_g5_t1.html", "units": "3", "lessons": "8", "questions": "48", "status": "جاهزة"}, {"subject": "الدراسات الاجتماعية", "semester": 2, "file": "Grade_05/studyplus_social_g5_t2.html", "units": "3", "lessons": "8", "questions": "48", "status": "جاهزة"}, {"subject": "المهارات الحياتية", "semester": 1, "file": "Grade_05/studyplus_life-skills_g5_t1.html", "units": "4", "lessons": "8", "questions": "48", "status": "جاهزة"}, {"subject": "تقنية المعلومات", "semester": 1, "file": "Grade_05/studyplus_it_g5_t1.html", "units": "3", "lessons": "14", "questions": "84", "status": "جاهزة"}, {"subject": "تقنية المعلومات", "semester": 2, "file": "Grade_05/studyplus_it_g5_t2.html", "units": "2", "lessons": "11", "questions": "66", "status": "جاهزة"}, {"subject": "اللغة الإنجليزية", "semester": 1, "file": "Grade_05/studyplus_english_g5_t1.html", "units": "6", "lessons": "26", "questions": "156", "status": "جاهزة"}, {"subject": "اللغة الإنجليزية", "semester": 2, "file": "Grade_05/studyplus_english_g5_t2.html", "units": "5", "lessons": "25", "questions": "150", "status": "جاهزة"}], "6": [{"subject": "التربية الإسلامية", "semester": 1, "file": "Grade_06/studyplus_islamic_g6_t1.html", "units": "5", "lessons": "28", "questions": "168", "status": "جاهزة"}, {"subject": "التربية الإسلامية", "semester": 2, "file": "Grade_06/studyplus_islamic_g6_t2.html", "units": "5", "lessons": "28", "questions": "168", "status": "جاهزة"}, {"subject": "اللغة العربية", "semester": 1, "file": "Grade_06/studyplus_arabic_g6_t1.html", "units": "3", "lessons": "18", "questions": "108", "status": "جاهزة"}, {"subject": "اللغة العربية", "semester": 2, "file": "Grade_06/studyplus_arabic_g6_t2.html", "units": "3", "lessons": "18", "questions": "108", "status": "جاهزة"}, {"subject": "English", "semester": 1, "file": "Grade_06/studyplus_english_g6_t1.html", "units": "4", "lessons": "35", "questions": "210", "status": "جاهزة"}, {"subject": "English", "semester": 2, "file": "Grade_06/studyplus_english_g6_t2.html", "units": "3", "lessons": "33", "questions": "198", "status": "جاهزة"}, {"subject": "الرياضيات", "semester": 1, "file": "Grade_06/studyplus_math_g6_t1.html", "units": "4", "lessons": "35", "questions": "210", "status": "جاهزة"}, {"subject": "الرياضيات", "semester": 2, "file": "Grade_06/studyplus_math_g6_t2.html", "units": "5", "lessons": "33", "questions": "198", "status": "جاهزة"}, {"subject": "العلوم", "semester": 1, "file": "Grade_06/studyplus_science_g6_t1.html", "units": "3", "lessons": "23", "questions": "138", "status": "جاهزة"}, {"subject": "العلوم", "semester": 2, "file": "Grade_06/studyplus_science_g6_t2.html", "units": "2", "lessons": "17", "questions": "102", "status": "جاهزة"}, {"subject": "الدراسات الإجتماعية", "semester": 1, "file": "Grade_06/studyplus_social_g6_t1.html", "units": "3", "lessons": "8", "questions": "48", "status": "جاهزة"}, {"subject": "الدراسات الإجتماعية", "semester": 2, "file": "Grade_06/studyplus_social_g6_t2.html", "units": "3", "lessons": "9", "questions": "54", "status": "جاهزة"}, {"subject": "المهارات الحياتية", "semester": 1, "file": "Grade_06/studyplus_life-skills_g6_t1.html", "units": "5", "lessons": "10", "questions": "60", "status": "جاهزة"}, {"subject": "تقنية المعلومات", "semester": 1, "file": "Grade_06/studyplus_it_g6_t1.html", "units": "3", "lessons": "13", "questions": "78", "status": "جاهزة"}, {"subject": "تقنية المعلومات", "semester": 2, "file": "Grade_06/studyplus_it_g6_t2.html", "units": "2", "lessons": "13", "questions": "78", "status": "جاهزة"}], "7": [{"subject": "التربية الإسلامية", "semester": 1, "file": "Grade_07/studyplus_islamic_g7_t1.html", "units": "5", "lessons": "28", "questions": "168", "status": "جاهزة"}, {"subject": "التربية الإسلامية", "semester": 2, "file": "Grade_07/studyplus_islamic_g7_t2.html", "units": "5", "lessons": "27", "questions": "162", "status": "جاهزة"}, {"subject": "لغتي الجميلة", "semester": 1, "file": "Grade_07/studyplus_arabic_g7_t1.html", "units": "8", "lessons": "38", "questions": "228", "status": "جاهزة"}, {"subject": "لغتي الجميلة", "semester": 2, "file": "Grade_07/studyplus_arabic_g7_t2.html", "units": "8", "lessons": "37", "questions": "222", "status": "جاهزة"}, {"subject": "English", "semester": 1, "file": "Grade_07/studyplus_english_g7_t1.html", "units": "5", "lessons": "27", "questions": "162", "status": "جاهزة"}, {"subject": "الرياضيات", "semester": 1, "file": "Grade_07/studyplus_math_g7_t1.html", "units": "8", "lessons": "45", "questions": "270", "status": "جاهزة"}, {"subject": "الرياضيات", "semester": 2, "file": "Grade_07/studyplus_math_g7_t2.html", "units": "9", "lessons": "38", "questions": "228", "status": "جاهزة"}, {"subject": "العلوم", "semester": 1, "file": "Grade_07/studyplus_science_g7_t1.html", "units": "6", "lessons": "55", "questions": "330", "status": "جاهزة"}, {"subject": "العلوم", "semester": 2, "file": "Grade_07/studyplus_science_g7_t2.html", "units": "5", "lessons": "34", "questions": "204", "status": "جاهزة"}, {"subject": "الدراسات الإجتماعية", "semester": 1, "file": "Grade_07/studyplus_social_g7_t1.html", "units": "3", "lessons": "8", "questions": "48", "status": "جاهزة"}, {"subject": "الدراسات الإجتماعية", "semester": 2, "file": "Grade_07/studyplus_social_g7_t2.html", "units": "3", "lessons": "9", "questions": "54", "status": "جاهزة"}, {"subject": "المهارات الحياتية", "semester": 1, "file": "Grade_07/studyplus_life-skills_g7_t1.html", "units": "4", "lessons": "9", "questions": "54", "status": "جاهزة"}, {"subject": "تقنية المعلومات", "semester": 2, "file": "Grade_07/studyplus_it_g7_t2.html", "units": "2", "lessons": "13", "questions": "78", "status": "جاهزة"}], "8": [{"subject": "التربية الإسلامية", "semester": 1, "file": "Grade_08/studyplus_islamic_g8_t1.html", "units": "5", "lessons": "28", "questions": "168", "status": "جاهزة"}, {"subject": "التربية الإسلامية", "semester": 2, "file": "Grade_08/studyplus_islamic_g8_t2.html", "units": "5", "lessons": "28", "questions": "168", "status": "جاهزة"}, {"subject": "لغتي الجميلة", "semester": 1, "file": "Grade_08/studyplus_arabic_g8_t1.html", "units": "6", "lessons": "28", "questions": "168", "status": "جاهزة"}, {"subject": "لغتي الجميلة", "semester": 2, "file": "Grade_08/studyplus_arabic_g8_t2.html", "units": "6", "lessons": "29", "questions": "174", "status": "جاهزة"}, {"subject": "English", "semester": 1, "file": "Grade_08/studyplus_english_g8_t1.html", "units": "5", "lessons": "36", "questions": "216", "status": "جاهزة"}, {"subject": "English", "semester": 2, "file": "Grade_08/studyplus_english_g8_t2.html", "units": "4", "lessons": "34", "questions": "204", "status": "جاهزة"}, {"subject": "الرياضيات", "semester": 1, "file": "Grade_08/studyplus_math_g8_t1.html", "units": "8", "lessons": "35", "questions": "210", "status": "جاهزة"}, {"subject": "الرياضيات", "semester": 2, "file": "Grade_08/studyplus_math_g8_t2.html", "units": "7", "lessons": "32", "questions": "192", "status": "جاهزة"}, {"subject": "العلوم", "semester": 1, "file": "Grade_08/studyplus_science_g8_t1.html", "units": "6", "lessons": "45", "questions": "270", "status": "جاهزة"}, {"subject": "العلوم", "semester": 2, "file": "Grade_08/studyplus_science_g8_t2.html", "units": "5", "lessons": "34", "questions": "204", "status": "جاهزة"}, {"subject": "الدراسات الاجتماعية", "semester": 1, "file": "Grade_08/studyplus_social_g8_t1.html", "units": "3", "lessons": "8", "questions": "48", "status": "جاهزة"}, {"subject": "الدراسات الاجتماعية", "semester": 2, "file": "Grade_08/studyplus_social_g8_t2.html", "units": "3", "lessons": "12", "questions": "72", "status": "جاهزة"}, {"subject": "المهارات الحياتية", "semester": 1, "file": "Grade_08/studyplus_life-skills_g8_t1.html", "units": "4", "lessons": "11", "questions": "66", "status": "جاهزة"}, {"subject": "تقنية المعلومات", "semester": 2, "file": "Grade_08/studyplus_it_g8_t2.html", "units": "2", "lessons": "9", "questions": "54", "status": "جاهزة"}], "9": [{"subject": "التربية الإسلامية", "semester": 1, "file": "Grade_09/studyplus_islamic_g9_t1.html", "units": "5", "lessons": "25", "questions": "150", "status": "جاهزة"}, {"subject": "التربية الإسلامية", "semester": 2, "file": "Grade_09/studyplus_islamic_g9_t2.html", "units": "5", "lessons": "24", "questions": "144", "status": "جاهزة"}, {"subject": "لغتي الجميلة", "semester": 1, "file": "Grade_09/studyplus_arabic_g9_t1.html", "units": "8", "lessons": "46", "questions": "276", "status": "جاهزة"}, {"subject": "لغتي الجميلة", "semester": 2, "file": "Grade_09/studyplus_arabic_g9_t2.html", "units": "8", "lessons": "44", "questions": "264", "status": "جاهزة"}, {"subject": "الرياضيات", "semester": 1, "file": "Grade_09/studyplus_math_g9_t1.html", "units": "9", "lessons": "40", "questions": "240", "status": "جاهزة"}, {"subject": "الرياضيات", "semester": 2, "file": "Grade_09/studyplus_math_g9_t2.html", "units": "8", "lessons": "29", "questions": "174", "status": "جاهزة"}, {"subject": "العلوم", "semester": 1, "file": "Grade_09/studyplus_science_g9_t1.html", "units": "21", "lessons": "58", "questions": "348", "status": "جاهزة"}, {"subject": "العلوم", "semester": 2, "file": "Grade_09/studyplus_science_g9_t2.html", "units": "15", "lessons": "40", "questions": "240", "status": "جاهزة"}, {"subject": "الدراسات الاجتماعية", "semester": 1, "file": "Grade_09/studyplus_social_g9_t1.html", "units": "3", "lessons": "9", "questions": "54", "status": "جاهزة"}, {"subject": "الدراسات الاجتماعية", "semester": 2, "file": "Grade_09/studyplus_social_g9_t2.html", "units": "3", "lessons": "11", "questions": "66", "status": "جاهزة"}, {"subject": "المهارات الحياتية", "semester": 1, "file": "Grade_09/studyplus_life-skills_g9_t1.html", "units": "4", "lessons": "9", "questions": "54", "status": "جاهزة"}, {"subject": "تقنية المعلومات", "semester": 1, "file": "Grade_09/studyplus_it_g9_t1.html", "units": "2", "lessons": "10", "questions": "60", "status": "جاهزة"}, {"subject": "تقنية المعلومات", "semester": 2, "file": "Grade_09/studyplus_it_g9_t2.html", "units": "2", "lessons": "9", "questions": "54", "status": "جاهزة"}, {"subject": "الرياضة المدرسية", "semester": 1, "file": "Grade_09/studyplus_sport_g9_t1.html", "units": "6", "lessons": "13", "questions": "78", "status": "جاهزة"}, {"subject": "المهارات الموسيقية", "semester": 1, "file": "Grade_09/studyplus_music_g9_t1.html", "units": "6", "lessons": "18", "questions": "108", "status": "جاهزة"}, {"subject": "اللغة الإنجليزية", "semester": 1, "file": "Grade_09/studyplus_english_g9_t1.html", "units": "4", "lessons": "27", "questions": "162", "status": "جاهزة"}, {"subject": "اللغة الإنجليزية", "semester": 2, "file": "Grade_09/studyplus_english_g9_t2.html", "units": "5", "lessons": "17", "questions": "102", "status": "جاهزة"}], "10": [{"subject": "التربية الإسلامية", "semester": 1, "file": "Grade_10/studyplus_islamic_g10_t1.html", "units": "6", "lessons": "23", "questions": "138", "status": "جاهزة"}, {"subject": "التربية الإسلامية", "semester": 2, "file": "Grade_10/studyplus_islamic_g10_t2.html", "units": "6", "lessons": "23", "questions": "138", "status": "جاهزة"}, {"subject": "لغتي الجميلة", "semester": 1, "file": "Grade_10/studyplus_arabic_g10_t1.html", "units": "9", "lessons": "39", "questions": "234", "status": "جاهزة"}, {"subject": "لغتي الجميلة", "semester": 2, "file": "Grade_10/studyplus_arabic_g10_t2.html", "units": "9", "lessons": "39", "questions": "234", "status": "جاهزة"}, {"subject": "English", "semester": 1, "file": "Grade_10/studyplus_english_g10_t1.html", "units": "4", "lessons": "20", "questions": "120", "status": "جاهزة"}, {"subject": "English", "semester": 2, "file": "Grade_10/studyplus_english_g10_t2.html", "units": "5", "lessons": "26", "questions": "156", "status": "جاهزة"}, {"subject": "الرياضيات", "semester": 1, "file": "Grade_10/studyplus_math_g10_t1.html", "units": "8", "lessons": "19", "questions": "114", "status": "جاهزة"}, {"subject": "الرياضيات", "semester": 2, "file": "Grade_10/studyplus_math_g10_t2.html", "units": "6", "lessons": "27", "questions": "162", "status": "جاهزة"}, {"subject": "العلوم", "semester": 1, "file": "Grade_10/studyplus_science_g10_t1.html", "units": "19", "lessons": "58", "questions": "348", "status": "جاهزة"}, {"subject": "العلوم", "semester": 2, "file": "Grade_10/studyplus_science_g10_t2.html", "units": "15", "lessons": "38", "questions": "228", "status": "جاهزة"}, {"subject": "الدراسات الإجتماعية", "semester": 1, "file": "Grade_10/studyplus_social_g10_t1.html", "units": "3", "lessons": "10", "questions": "60", "status": "جاهزة"}, {"subject": "الدراسات الإجتماعية", "semester": 2, "file": "Grade_10/studyplus_social_g10_t2.html", "units": "3", "lessons": "11", "questions": "66", "status": "جاهزة"}, {"subject": "المهارات الحياتية", "semester": 1, "file": "Grade_10/studyplus_life-skills_g10_t1.html", "units": "4", "lessons": "8", "questions": "48", "status": "جاهزة"}, {"subject": "تقنية المعلومات", "semester": 1, "file": "Grade_10/studyplus_it_g10_t1.html", "units": "1", "lessons": "5", "questions": "30", "status": "جاهزة"}, {"subject": "تقنية المعلومات", "semester": 2, "file": "Grade_10/studyplus_it_g10_t2.html", "units": "1", "lessons": "4", "questions": "24", "status": "جاهزة"}, {"subject": "مسارك المهني", "semester": 1, "file": "Grade_10/studyplus_career_g10_t1.html", "units": "1", "lessons": "10", "questions": "60", "status": "جاهزة"}, {"subject": "الرياضة مدرسية", "semester": 1, "file": "Grade_10/studyplus_sport_g10_t1.html", "units": "6", "lessons": "13", "questions": "78", "status": "جاهزة"}, {"subject": "كراسة المهارات الموسيقية", "semester": 1, "file": "Grade_10/studyplus_music_g10_t1.html", "units": "6", "lessons": "18", "questions": "108", "status": "جاهزة"}, {"subject": "كراسة الفنون التشكيلية", "semester": 1, "file": "Grade_10/studyplus_art_g10_t1.html", "units": "4", "lessons": "11", "questions": "66", "status": "جاهزة"}], "11": [{"subject": "التربية الإسلامية", "semester": 1, "file": "Grade_11/studyplus_islamic_g11_t1.html", "units": "6", "lessons": "29", "questions": "174", "status": "جاهزة"}, {"subject": "التربية الإسلامية", "semester": 2, "file": "Grade_11/studyplus_islamic_g11_t2.html", "units": "6", "lessons": "26", "questions": "156", "status": "جاهزة"}, {"subject": "اللغة العربية – المؤنس", "semester": 1, "file": "Grade_11/studyplus_arabic-munis_g11_t1.html", "units": "7", "lessons": "32", "questions": "192", "status": "جاهزة"}, {"subject": "اللغة العربية – المفيد", "semester": 1, "file": "Grade_11/studyplus_arabic-mufeid_g11_t1.html", "units": "6", "lessons": "36", "questions": "216", "status": "جاهزة"}, {"subject": "اللغة العربية – المؤنس", "semester": 2, "file": "Grade_11/studyplus_arabic-munis_g11_t2.html", "units": "7", "lessons": "35", "questions": "210", "status": "جاهزة"}, {"subject": "English", "semester": 1, "file": "Grade_11/studyplus_english_g11_t1.html", "units": "4", "lessons": "20", "questions": "120", "status": "جاهزة"}, {"subject": "English – Insights 2", "semester": 1, "file": "Grade_11/studyplus_english-insights_g11_t1.html", "units": "8", "lessons": "17", "questions": "102", "status": "جاهزة"}, {"subject": "English", "semester": 2, "file": "Grade_11/studyplus_english_g11_t2.html", "units": "4", "lessons": "20", "questions": "120", "status": "جاهزة"}, {"subject": "الرياضيات الأساسية", "semester": 1, "file": "Grade_11/studyplus_math-basic_g11_t1.html", "units": "5", "lessons": "23", "questions": "138", "status": "جاهزة"}, {"subject": "الرياضيات المتقدمة", "semester": 1, "file": "Grade_11/studyplus_math-advanced_g11_t1.html", "units": "6", "lessons": "32", "questions": "192", "status": "جاهزة"}, {"subject": "الرياضيات الأساسية", "semester": 2, "file": "Grade_11/studyplus_math-basic_g11_t2.html", "units": "4", "lessons": "18", "questions": "108", "status": "جاهزة"}, {"subject": "الرياضيات المتقدمة", "semester": 2, "file": "Grade_11/studyplus_math-advanced_g11_t2.html", "units": "5", "lessons": "23", "questions": "138", "status": "جاهزة"}, {"subject": "العلوم والبيئة", "semester": 1, "file": "Grade_11/studyplus_env-science_g11_t1.html", "units": "4", "lessons": "10", "questions": "60", "status": "جاهزة"}, {"subject": "العلوم والبيئة", "semester": 2, "file": "Grade_11/studyplus_env-science_g11_t2.html", "units": "3", "lessons": "9", "questions": "54", "status": "جاهزة"}, {"subject": "الأحياء", "semester": 1, "file": "Grade_11/studyplus_biology_g11_t1.html", "units": "4", "lessons": "24", "questions": "144", "status": "جاهزة"}, {"subject": "الأحياء", "semester": 2, "file": "Grade_11/studyplus_biology_g11_t2.html", "units": "4", "lessons": "14", "questions": "84", "status": "جاهزة"}, {"subject": "الكيمياء", "semester": 1, "file": "Grade_11/studyplus_chemistry_g11_t1.html", "units": "5", "lessons": "25", "questions": "150", "status": "جاهزة"}, {"subject": "الكيمياء", "semester": 2, "file": "Grade_11/studyplus_chemistry_g11_t2.html", "units": "4", "lessons": "18", "questions": "108", "status": "جاهزة"}, {"subject": "الفيزياء", "semester": 1, "file": "Grade_11/studyplus_physics_g11_t1.html", "units": "4", "lessons": "37", "questions": "222", "status": "جاهزة"}, {"subject": "الفيزياء", "semester": 2, "file": "Grade_11/studyplus_physics_g11_t2.html", "units": "4", "lessons": "34", "questions": "204", "status": "جاهزة"}, {"subject": "هذا وطني", "semester": 1, "file": "Grade_11/studyplus_watani_g11_t1.html", "units": "4", "lessons": "13", "questions": "78", "status": "جاهزة"}, {"subject": "تقنية المعلومات", "semester": 1, "file": "Grade_11/studyplus_it_g11_t1.html", "units": "3", "lessons": "20", "questions": "120", "status": "جاهزة"}, {"subject": "تقنية المعلومات", "semester": 2, "file": "Grade_11/studyplus_it_g11_t2.html", "units": "3", "lessons": "17", "questions": "102", "status": "جاهزة"}, {"subject": "مسارك المهني", "semester": 1, "file": "Grade_11/studyplus_career_g11_t1.html", "units": "1", "lessons": "10", "questions": "60", "status": "جاهزة"}, {"subject": "الرياضة المدرسية", "semester": 1, "file": "Grade_11/studyplus_sport_g11_t1.html", "units": "9", "lessons": "22", "questions": "132", "status": "جاهزة"}, {"subject": "المهارات الموسيقية", "semester": 1, "file": "Grade_11/studyplus_music_g11_t1.html", "units": "7", "lessons": "21", "questions": "126", "status": "جاهزة"}, {"subject": "الفنون التشكيلية", "semester": 1, "file": "Grade_11/studyplus_art_g11_t1.html", "units": "6", "lessons": "18", "questions": "108", "status": "جاهزة"}, {"subject": "الجغرافيا الاقتصادية", "semester": 1, "file": "Grade_11/studyplus_geo-economics_g11_t1.html", "units": "4", "lessons": "15", "questions": "90", "status": "جاهزة"}, {"subject": "الحضارة الإسلامية", "semester": 1, "file": "Grade_11/studyplus_islamic-civilization_g11_t1.html", "units": "4", "lessons": "15", "questions": "90", "status": "جاهزة"}], "12": [{"subject": "التربية الإسلامية", "semester": 1, "file": "Grade_12/studyplus_islamic_g12_t1.html", "units": "6", "lessons": "27", "questions": "162", "status": "جاهزة"}, {"subject": "التربية الإسلامية", "semester": 2, "file": "Grade_12/studyplus_islamic_g12_t2.html", "units": "6", "lessons": "23", "questions": "138", "status": "جاهزة"}, {"subject": "المؤنس في الأدب والنصوص والمطالعة والتعبير", "semester": 1, "file": "Grade_12/studyplus_arabic-munis_g12_t1.html", "units": "8", "lessons": "36", "questions": "216", "status": "جاهزة"}, {"subject": "المؤنس في الأدب والنصوص والمطالعة والتعبير", "semester": 2, "file": "Grade_12/studyplus_arabic-munis_g12_t2.html", "units": "7", "lessons": "33", "questions": "198", "status": "جاهزة"}, {"subject": "المفيد في النحو والصرف والبلاغة والعروض", "semester": 1, "file": "Grade_12/studyplus_arabic-mufeid_g12_t1.html", "units": "8", "lessons": "33", "questions": "198", "status": "جاهزة"}, {"subject": "English Insights 3", "semester": 1, "file": "Grade_12/studyplus_english-insights_g12_t1.html", "units": "9", "lessons": "26", "questions": "156", "status": "جاهزة"}, {"subject": "English – Engage With English 12A", "semester": 1, "file": "Grade_12/studyplus_english_g12_t1.html", "units": "4", "lessons": "20", "questions": "120", "status": "جاهزة"}, {"subject": "English – Engage With English 12B", "semester": 2, "file": "Grade_12/studyplus_english_g12_t2.html", "units": "4", "lessons": "20", "questions": "120", "status": "جاهزة"}, {"subject": "الرياضيات البحتة (المتقدمة)", "semester": 1, "file": "Grade_12/studyplus_math-pure_g12_t1.html", "units": "4", "lessons": "24", "questions": "144", "status": "جاهزة"}, {"subject": "الرياضيات التطبيقية (الأساسية)", "semester": 1, "file": "Grade_12/studyplus_math-applied_g12_t1.html", "units": "3", "lessons": "13", "questions": "78", "status": "جاهزة"}, {"subject": "الرياضيات البحتة (المتقدمة)", "semester": 2, "file": "Grade_12/studyplus_math-pure_g12_t2.html", "units": "4", "lessons": "23", "questions": "138", "status": "جاهزة"}, {"subject": "الرياضيات التطبيقية (الأساسية)", "semester": 2, "file": "Grade_12/studyplus_math-applied_g12_t2.html", "units": "3", "lessons": "11", "questions": "66", "status": "جاهزة"}, {"subject": "العلوم البيئية", "semester": 1, "file": "Grade_12/studyplus_science-env_g12_t1.html", "units": "4", "lessons": "13", "questions": "78", "status": "جاهزة"}, {"subject": "الأحياء", "semester": 1, "file": "Grade_12/studyplus_biology_g12_t1.html", "units": "5", "lessons": "25", "questions": "150", "status": "جاهزة"}, {"subject": "الأحياء", "semester": 2, "file": "Grade_12/studyplus_biology_g12_t2.html", "units": "4", "lessons": "18", "questions": "108", "status": "جاهزة"}, {"subject": "الكيمياء", "semester": 1, "file": "Grade_12/studyplus_chemistry_g12_t1.html", "units": "4", "lessons": "23", "questions": "138", "status": "جاهزة"}, {"subject": "الكيمياء", "semester": 2, "file": "Grade_12/studyplus_chemistry_g12_t2.html", "units": "4", "lessons": "16", "questions": "96", "status": "جاهزة"}, {"subject": "الفيزياء", "semester": 1, "file": "Grade_12/studyplus_physics_g12_t1.html", "units": "5", "lessons": "28", "questions": "168", "status": "جاهزة"}, {"subject": "الفيزياء", "semester": 2, "file": "Grade_12/studyplus_physics_g12_t2.html", "units": "4", "lessons": "24", "questions": "144", "status": "جاهزة"}, {"subject": "هذا وطني", "semester": 1, "file": "Grade_12/studyplus_watani_g12_t1.html", "units": "4", "lessons": "12", "questions": "72", "status": "جاهزة"}, {"subject": "العالم من حولي", "semester": 1, "file": "Grade_12/studyplus_world-around_g12_t1.html", "units": "6", "lessons": "19", "questions": "114", "status": "جاهزة"}, {"subject": "تقنية المعلومات", "semester": 2, "file": "Grade_12/studyplus_it_g12_t2.html", "units": "3", "lessons": "13", "questions": "78", "status": "جاهزة"}, {"subject": "مسارك المهني", "semester": 1, "file": "Grade_12/studyplus_career_g12_t1.html", "units": "4", "lessons": "10", "questions": "60", "status": "جاهزة"}, {"subject": "الرياضة المدرسية", "semester": 1, "file": "Grade_12/studyplus_sport_g12_t1.html", "units": "9", "lessons": "22", "questions": "132", "status": "جاهزة"}, {"subject": "الفنون التشكيلية", "semester": 1, "file": "Grade_12/studyplus_art_g12_t1.html", "units": "6", "lessons": "23", "questions": "138", "status": "جاهزة"}, {"subject": "الجغرافيا والتقنيات الحديثة", "semester": 1, "file": "Grade_12/studyplus_geo-tech_g12_t1.html", "units": "4", "lessons": "16", "questions": "96", "status": "جاهزة"}]};
+
+const gradeNames = {
+  "5": "الصف الخامس",
+  "6": "الصف السادس",
+  "7": "الصف السابع",
+  "8": "الصف الثامن",
+  "9": "الصف التاسع",
+  "10": "الصف العاشر",
+  "11": "الصف الحادي عشر",
+  "12": "الصف الثاني عشر"
+};
+
+function niceSubject(s) {
+  const map = {
+    "التربية الإسلامية": "التربية الإسلامية",
+    "الدراسات الاجتماعية": "الدراسات الاجتماعية",
+    "الدراسات الإجتماعية": "الدراسات الاجتماعية",
+    "لغتي الجميلة": "اللغة العربية",
+    "اللغة العربية": "اللغة العربية",
+    "الرياضيات": "الرياضيات",
+    "العلوم": "العلوم",
+    "المهارات الحياتية": "المهارات الحياتية",
+    "تقنية المعلومات": "تقنية المعلومات",
+    "English": "اللغة الإنجليزية",
+    "class book": "English Class Book",
+    "skills book": "English Skills Book",
+    "الرياضة مدرسية": "الرياضة المدرسية",
+    "الرياضة المدرسية": "الرياضة المدرسية",
+    "كراسة المهارات الموسيقية": "المهارات الموسيقية",
+    "كراسة الفنون التشكيلية": "الفنون التشكيلية",
+    "الفنون التشكيلية": "الفنون التشكيلية",
+    "مسارك المهني": "مسارك المهني",
+    "المؤنس": "اللغة العربية (المؤنس)",
+    "المفيد": "اللغة العربية (المفيد)",
+    "هذا وطني": "هذا وطني",
+    "جغرافيا اقتصادية": "جغرافيا اقتصادية",
+    "الحضارة الاسلامية": "الحضارة الإسلامية",
+    "الرياضيات الأساسية": "الرياضيات الأساسية",
+    "الرياضيات المتقدمة": "الرياضيات المتقدمة",
+    "الرياضيات البحتة": "الرياضيات البحتة",
+    "الرياضيات التطبيقية": "الرياضيات التطبيقية",
+    "الأحياء": "الأحياء",
+    "الكيمياء": "الكيمياء",
+    "الفيزياء": "الفيزياء",
+    "العلوم و البيئة": "العلوم والبيئة",
+    "الجغرافيا و التقنيات الحديثة": "الجغرافيا والتقنيات",
+    "العالم من حولي": "العالم من حولي"
+  };
+  for (const k in map) {
+    if (s.includes(k) || k.includes(s)) return map[k];
+  }
+  return s;
+}
+
+function renderGrades() {
+  const el = document.getElementById("grades");
+  el.innerHTML = Object.keys(DATA).sort((a,b)=>+a-+b).map(g => {
+    const n = DATA[g].length;
+    return `<button class="grade-btn" data-g="${g}" onclick="selectGrade('${g}')">
+      ${g}
+      <small>${n} منصة</small>
+    </button>`;
+  }).join("");
+}
+
+function selectGrade(g) {
+  document.querySelectorAll(".grade-btn").forEach(b => b.classList.toggle("active", b.dataset.g === g));
+  document.getElementById("selected-grade-label").textContent = gradeNames[g] || ("الصف " + g);
+  const list = DATA[g] || [];
+  const empty = document.getElementById("empty-msg");
+  const grid = document.getElementById("subjects");
+  if (!list.length) {
+    empty.style.display = "block";
+    grid.style.display = "none";
+    return;
+  }
+  empty.style.display = "none";
+  grid.style.display = "grid";
+
+  // Group by subject name for cleaner display
+  const bySub = {};
+  list.forEach(item => {
+    const key = item.subject;
+    if (!bySub[key]) bySub[key] = [];
+    bySub[key].push(item);
+  });
+
+  grid.innerHTML = Object.keys(bySub).map(sub => {
+    const items = bySub[sub].sort((a,b)=>a.semester-b.semester);
+    const title = niceSubject(sub);
+    const links = items.map(it => {
+      const sem = it.semester === 1 ? "الفصل الأول" : "الفصل الثاني";
+      return `<a class="btn ${it.semester===1?'btn-primary':'btn-gold'}" href="${it.file}" target="_blank" rel="noopener">
+        ${sem} ←
+      </a>`;
+    }).join("");
+    const meta = items[0];
+    return `<div class="subj-card">
+      <h3>${title}</h3>
+      <div class="subj-meta">
+        <span>${meta.units || "—"} وحدات</span>
+        <span>${meta.lessons || "—"} دروس</span>
+        <span>${meta.questions || "—"} سؤال</span>
+      </div>
+      <div class="subj-actions">${links}</div>
+    </div>`;
+  }).join("");
+}
+
+renderGrades();
+// Optional: auto select grade 5 on load for demo
+// selectGrade("5");
+</script>
+</body>
+</html>
